@@ -1,0 +1,83 @@
+:root {
+  --bg: #0b0e14;
+  --panel: #131926;
+  --panel2: #1a2233;
+  --text: #eef2f8;
+  --muted: #9aa7bd;
+  --accent: #f0b90b;
+  --accent-text: #1a1400;
+  --ok: #2ebd85;
+  --err: #f6465d;
+  --border: #26314a;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(1100px 520px at 50% -120px, #1d2a47 0%, var(--bg) 60%);
+  color: var(--text);
+  font-family: ui-sans-system, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+.wrap { max-width: 880px; margin: 0 auto; padding: 28px 18px 64px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.logo { font-size: 22px; font-weight: 800; letter-spacing: .2px; }
+.logo span { color: var(--accent); }
+.tag { color: var(--muted); font-size: 13px; border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+h1 { font-size: clamp(28px, 5vw, 42px); line-height: 1.15; margin: 34px 0 12px; }
+h1 em { color: var(--accent); font-style: normal; }
+.sub { color: var(--muted); font-size: 17px; line-height: 1.55; max-width: 640px; }
+.card {
+  background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+  padding: 22px; margin-top: 22px;
+}
+.card h2 { margin: 0 0 6px; font-size: 19px; }
+.card p.hint { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0 0 14px; }
+label { display: block; font-size: 13px; color: var(--muted); margin: 14px 0 6px; }
+input, textarea, select {
+  width: 100%; background: var(--panel2); color: var(--text);
+  border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 15px;
+}
+textarea { resize: vertical; min-height: 58px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 620px) { .row { grid-template-columns: 1fr; } }
+button {
+  background: var(--accent); color: var(--accent-text); border: 0; border-radius: 10px;
+  padding: 12px 18px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 16px;
+}
+button.secondary { background: transparent; color: var(--text); border: 1px solid var(--border); }
+button:disabled { opacity: .45; cursor: not-allowed; }
+button + button { margin-left: 10px; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; word-break: break-all; font-size: 13px; }
+.addrbox {
+  background: var(--panel2); border: 1px dashed var(--border); border-radius: 10px;
+  padding: 12px; margin-top: 12px;
+}
+.status { font-size: 14px; margin-top: 12px; line-height: 1.5; }
+.status.ok { color: var(--ok); }
+.status.err { color: var(--err); }
+.status.muted { color: var(--muted); }
+.amounts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.amounts button {
+  margin: 0; background: var(--panel2); color: var(--text);
+  border: 1px solid var(--border); font-weight: 600; padding: 12px 20px;
+}
+.amounts button.sel { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+@media (max-width: 720px) { .grid3 { grid-template-columns: 1fr; } }
+.feat { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+.feat h3 { margin: 0 0 8px; font-size: 16px; }
+.feat p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+.qr { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.qr canvas { background: #fff; border-radius: 12px; padding: 8px; }
+pre {
+  background: #0a0d13; border: 1px solid var(--border); border-radius: 10px;
+  padding: 14px; overflow-x: auto; font-size: 12.5px; line-height: 1.55;
+}
+.banner {
+  border: 1px solid #5c4a12; background: #241d08; color: #f5d67b;
+  border-radius: 12px; padding: 13px 16px; font-size: 14px; line-height: 1.6; margin-top: 22px;
+}
+footer { color: var(--muted); font-size: 13px; margin-top: 40px; line-height: 1.7; }
+footer a, .card a, .banner a { color: var(--accent); }
+.hidden { display: none !important; }
+.big-name { font-size: 30px; font-weight: 800; margin: 6px 0 4px; }
